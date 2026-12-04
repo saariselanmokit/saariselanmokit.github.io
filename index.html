@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saariselän Lomahuoneistot</title>
+<title>Saariselän Lomahuoneistot – Lomahuoneistot Saariselällä</title>
 <meta name="description" content="Neljä viihtyisää, remontoitua lomahuoneistoa Saariselän keskustassa. Oma sauna ja takka, ladut ja palvelut kävelymatkan päässä.">
+<link rel="canonical" href="https://saariselanmokit.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saariselän Lomahuoneistot">
+<meta property="og:title" content="Saariselän Lomahuoneistot">
+<meta property="og:description" content="Neljä viihtyisää, remontoitua lomahuoneistoa Saariselän keskustassa. Oma sauna ja takka, ladut ja palvelut kävelymatkan päässä.">
+<meta property="og:url" content="https://saariselanmokit.github.io/">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:image" content="https://saariselanmokit.github.io/media/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,12 +22,14 @@
 <meta name="theme-color" content="#2f2c4a">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Saariselän Lomahuoneistot", "alternateName": "Saariselkä Holiday Homes", "description": "Neljä viihtyisää, remontoitua lomahuoneistoa Saariselän keskustassa: Usva, Pyry, Halla ja Taiga. Oma sauna ja takka, ladut ja palvelut kävelymatkan päässä.", "url": "https://saariselanmokit.github.io/", "image": "https://saariselanmokit.github.io/media/hero-poster.jpg", "telephone": "+358440226633", "email": "teerenpesue.taiga@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Saariselkä", "postalCode": "99830", "addressRegion": "Lappi", "addressCountry": "FI"}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Sauna", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Takka", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Pysäköinti", "value": true}], "containsPlace": [{"@type": "Accommodation", "name": "Usva", "url": "https://saariselanmokit.github.io/usva.html"}, {"@type": "Accommodation", "name": "Pyry", "url": "https://saariselanmokit.github.io/pyry.html"}, {"@type": "Accommodation", "name": "Halla", "url": "https://saariselanmokit.github.io/halla.html"}, {"@type": "Accommodation", "name": "Taiga", "url": "https://saariselanmokit.github.io/taiga.html"}]}</script>
 </head>
 <body data-page="home">
 <div class="pt" aria-hidden="true"><span></span></div>
 <div id="hdr"></div>
 
 <main>
+  <noscript><p style="padding:24px;text-align:center">Saariselän Lomahuoneistot – Usva, Pyry, Halla ja Taiga. Tiedustelut: Kati Kärki-Lehtinen, 0440 226 633, teerenpesue.taiga@gmail.com</p></noscript>
   <!-- 1. HERO: taustavideo -->
   <section class="hero">
     <div class="hero-media"><video id="herovideo" muted playsinline preload="none" poster="media/hero-poster.jpg" aria-hidden="true"></video></div>
@@ -55,7 +66,7 @@
   </section>
 
   <!-- 3. SAARISELKÄ (teksti vasemmalla, kuvat oikealla) -->
-  <section class="band" id="sijainti">
+  <section class="band sand" id="sijainti">
     <div class="wrap split">
       <div class="split-text rv">
         <span class="label" data-i18n="loc_label"></span>
@@ -65,6 +76,13 @@
         <a class="btn ghost" id="map" href="#" target="_blank" rel="noopener"><span data-i18n="loc_map"></span> ›</a>
       </div>
       <div class="split-media rv" id="areaSlider"></div>
+    </div>
+  </section>
+
+  <!-- 6b. VIERAIDEN ARVIOT -->
+  <section class="band" id="arviot">
+    <div class="wrap">
+      <div class="rev rv" id="reviews"></div>
     </div>
   </section>
 
@@ -91,25 +109,6 @@
     </div>
   </section>
 
-  <!-- 6. SAAPUMINEN -->
-  <section class="band sand" id="saapuminen">
-    <div class="wrap split">
-      <div class="split-text rv">
-        <span class="label" data-i18n="arr_label"></span>
-        <h2 data-i18n="arr_title"></h2>
-        <p data-i18n="arr_p"></p>
-      </div>
-      <ul class="trips rv" id="trips"></ul>
-    </div>
-  </section>
-
-  <!-- 6b. VIERAIDEN ARVIOT -->
-  <section class="band" id="arviot">
-    <div class="wrap">
-      <div class="rev rv" id="reviews"></div>
-    </div>
-  </section>
-
   <!-- 7. YHTEYSTIEDOT -->
   <section class="band contact" id="yhteys">
     <div class="wrap">
@@ -120,6 +119,11 @@
         <div class="cinfo" id="cinfo"></div>
       </div>
       <div class="form-card rv" id="form"></div>
+      <div class="arrive rv" id="saapuminen">
+        <h3 data-i18n="arr_label"></h3>
+        <p data-i18n="arr_p"></p>
+        <ul class="trips" id="trips"></ul>
+      </div>
     </div>
   </section>
 </main>

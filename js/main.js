@@ -18,7 +18,7 @@ const T = {
     apt_p2: "Huoneistot ovat samassa rauhallisessa taloyhtiössä, joten ne sopivat myös isommalle porukalle – yhteensä niihin mahtuu jopa 18 henkeä.",
     apt_btn: "Valitse mökki",
     hl_label: "Lähellä", hl_title: "Saariselän parhaat palat", hl_lead: "Lapin tunnetuimpia talvielämyksiä aivan huoneistojen lähellä.",
-    h1_n: "1,3–2 km", h1_t: "Suomen pisin pulkkamäki", h1_d: "Mäki lähtee Kaunispään huipulta, jonne pääsee tuolihissillä. Mäessä kisataan vuosittain jopa pulkkamäen MM-kisat.",
+    h1_n: "1,3–2 km", h1_t: "Suomen pisin pulkkamäki", h1_d: "Mäki lähtee Kaunispään huipulta, jonne pääsee tuolihissillä tai autolla. Mäessä kisataan vuosittain jopa pulkkamäen MM-kisat.",
     h2_n: "6 hissiä", h2_t: "Laskettelurinteet", h2_d: "Kaunispään ja Iisakkipään rinteillä on noin 18 km laskettavaa kaikentasoisille. Pisin rinne on noin 2 km, ja osa rinteistä on valaistu.",
     h3_n: "150+ km", h3_t: "Huolletut ladut", h3_d: "Saariselkä tunnetaan erinomaisista laduistaan. Valaistu päälatu kulkee Kiilopäälle, ja kausi jatkuu usein lokakuun lopulta toukokuulle.",
     h4_n: "438 m", h4_t: "Kaunispään huippu", h4_d: "Saariselän tunnetuimman tunturin laelle pääsee kävellen, hiihtäen, autolla tai hissillä. Huipulta avautuvat laajat tunturimaisemat.",
@@ -32,7 +32,7 @@ const T = {
     s4_t: "Ruska", s4_m: "Syyskuu", s4_d: "Tunturit hehkuvat punaisena ja kultaisena. Suosittua vaellusaikaa ja syksyn ensimmäiset revontulet.",
     arr_label: "Saapuminen", arr_title: "Helppo tulla",
     arr_p: "Lähin lentoasema on Ivalossa, vajaan puolen tunnin ajomatkan päässä. Lentokentältä pääset perille lentokenttäbussilla tai taksilla, ja bussipysäkki on aivan huoneistojen vieressä.",
-    rev_label: "Arviot", rev_title: "Vieraiden arviot", rev_lead: "Vieraamme ovat arvioineet mökkimme Nettimökissä lähes täysin pistein.", rev_count: "{n} arviota", rev_src: "Lähde: Nettimökki-palvelun vierasarviot, tilanne {d}. Lainaukset ovat vieraiden itse kirjoittamia arvioita.", rev_cabin: "Vieraat sanovat",
+    rev_label: "Arviot", rev_title: "Vieraiden arviot", rev_lead: "Vieraamme ovat arvioineet mökkimme Nettimökissä lähes täysin pistein.", rev_count: "{n} arviota", rev_src: "Lähde: Nettimökki-palvelun vierasarviot, tilanne {d}. Lainaukset ovat vieraiden itse kirjoittamia arvioita.", rev_cabin: "Vieraat sanovat", rev_more: "Lue lisää", rev_less: "Näytä vähemmän", qprev: "Edellinen arvio", qnext: "Seuraava arvio",
     clean: "Siisteys", condition: "Kunto", equipment: "Varustelu", location: "Sijainti", reliability: "Luotettavuus",
     trip_ivl: "Ivalon lentoasema", trip_ivalo: "Ivalon keskusta", trip_inari: "Inari", trip_rvn: "Rovaniemi",
     contact_label: "Yhteystiedot", contact_title: "Tiedustelut",
@@ -43,7 +43,7 @@ const T = {
     f_note_direct: "Tämä on tiedustelu, ei vielä varaus. Tarkistamme vapaat ajat ja vahvistamme varauksen sähköpostitse. * = pakollinen",
     f_email: "Sähköposti", f_phone: "Puhelin (valinnainen)", f_sending: "Lähetetään…",
     ok_t: "Kiitos! Tiedustelusi on lähetetty", ok_d: "Tarkistamme vapaat ajat ja vastaamme osoitteeseen {email} yleensä vuorokauden sisällä.", ok_again: "Lähetä uusi tiedustelu",
-    e_name: "Kirjoita nimesi.", e_email: "Tarkista sähköpostiosoite.", e_dates: "Lähtöpäivän pitää olla saapumispäivän jälkeen.",
+    e_name: "Kirjoita nimesi.", e_email: "Tarkista sähköpostiosoite.", e_dates: "Lähtöpäivän pitää olla saapumispäivän jälkeen.", e_past: "Saapumispäivä on jo mennyt. Valitse tuleva päivä.",
     e_send: "Lähetys ei onnistunut. Voit lähettää pyynnön myös suoraan sähköpostilla alla olevalla viestillä.",
     f_fallback: "Jos sähköpostiohjelma ei auennut, kopioi viesti ja lähetä se osoitteeseen", f_copy: "Kopioi viesti", f_copied: "Kopioitu",
     m_subject: "Tiedustelu", m_hello: "Hei,\n\nhaluaisin tiedustella vapaita aikoja ja hintaa:", m_order: "toivejärjestyksessä", m_bye: "Ystävällisin terveisin",
@@ -70,7 +70,7 @@ const T = {
     apt_p2: "The apartments are in the same quiet building, so they also suit larger groups – together they sleep up to 18 people.",
     apt_btn: "Choose a cabin",
     hl_label: "Nearby", hl_title: "The best of Saariselkä", hl_lead: "Some of Lapland's best-known winter experiences, right next to the apartments.",
-    h1_n: "1.3–2 km", h1_t: "Finland's longest toboggan run", h1_d: "The run starts from the top of Kaunispää, reached by chairlift. It even hosts the annual Sledding World Championships.",
+    h1_n: "1.3–2 km", h1_t: "Finland's longest toboggan run", h1_d: "The run starts from the top of Kaunispää, which you can reach by chairlift or by car. It even hosts the annual Sledding World Championships.",
     h2_n: "6 lifts", h2_t: "Downhill skiing", h2_d: "The slopes of Kaunispää and Iisakkipää offer around 18 km of skiing for all levels. The longest run is about 2 km, and some slopes are floodlit.",
     h3_n: "150+ km", h3_t: "Groomed ski tracks", h3_d: "Saariselkä is famous for its ski tracks. A floodlit main track runs to Kiilopää, and the season often lasts from late October to May.",
     h4_n: "438 m", h4_t: "Kaunispää summit", h4_d: "Saariselkä's best-known fell can be climbed on foot or skis, or reached by car or lift. The top offers wide views over the fells.",
@@ -84,7 +84,7 @@ const T = {
     s4_t: "Autumn colours", s4_m: "September", s4_d: "The fells glow red and gold. A favourite time for hiking, and the first Northern Lights of the season.",
     arr_label: "Getting here", arr_title: "Easy to reach",
     arr_p: "The nearest airport is Ivalo, under half an hour's drive away. From the airport you can take the airport bus or a taxi, and the bus stop is right next to the apartments.",
-    rev_label: "Reviews", rev_title: "Guest reviews", rev_lead: "Our guests have rated our cabins almost perfectly on Nettimökki, a Finnish holiday rental site.", rev_count: "{n} reviews", rev_src: "Source: guest reviews on Nettimökki, as of {d}. Quotes are reviews written by the guests themselves.", rev_lang: "Quotes are shown in their original language (Finnish).", rev_cabin: "What guests say",
+    rev_label: "Reviews", rev_title: "Guest reviews", rev_lead: "Our guests have rated our cabins almost perfectly on Nettimökki, a Finnish holiday rental site.", rev_count: "{n} reviews", rev_src: "Source: guest reviews on Nettimökki, as of {d}. Quotes are reviews written by the guests themselves.", rev_lang: "Quotes are shown in their original language (Finnish).", rev_cabin: "What guests say", rev_more: "Read more", rev_less: "Show less", qprev: "Previous review", qnext: "Next review",
     clean: "Cleanliness", condition: "Condition", equipment: "Equipment", location: "Location", reliability: "Reliability",
     trip_ivl: "Ivalo Airport", trip_ivalo: "Ivalo town", trip_inari: "Inari", trip_rvn: "Rovaniemi",
     contact_label: "Contact", contact_title: "Enquiries",
@@ -95,7 +95,7 @@ const T = {
     f_note_direct: "This is an enquiry, not yet a booking. We'll check availability and confirm any booking by email. * = required",
     f_email: "Email", f_phone: "Phone (optional)", f_sending: "Sending…",
     ok_t: "Thank you! Your enquiry has been sent", ok_d: "We'll check availability and reply to {email}, usually within a day.", ok_again: "Send another enquiry",
-    e_name: "Please enter your name.", e_email: "Please check your email address.", e_dates: "Departure must be after arrival.",
+    e_name: "Please enter your name.", e_email: "Please check your email address.", e_dates: "Departure must be after arrival.", e_past: "The arrival date has already passed. Please choose a future date.",
     e_send: "Sending failed. You can also email your request using the message below.",
     f_fallback: "If your email app didn't open, copy the message and send it to", f_copy: "Copy message", f_copied: "Copied",
     m_subject: "Enquiry", m_hello: "Hello,\n\nI'd like to ask about availability and price:", m_order: "in order of preference", m_bye: "Kind regards",
@@ -245,12 +245,16 @@ function bindForms() {
     if (f.dataset.sel) f._pick(f.dataset.sel);
     const showErr = (msg, field) => { err.textContent = msg; err.hidden = false; if (field) f.elements[field].focus(); };
     f.addEventListener("input", () => { err.hidden = true; });
+    const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = iso(new Date());
+    f.elements.from.min = today; f.elements.to.min = today;
+    f.elements.from.addEventListener("change", () => { if (f.elements.from.value) { const n = new Date(f.elements.from.value); n.setDate(n.getDate() + 1); f.elements.to.min = iso(n); } });
     f.addEventListener("submit", e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f));
       if (d.botcheck) return;
       if (!d.name.trim()) return showErr(t("e_name"), "name");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return showErr(t("e_email"), "email");
+      if (d.from && d.from < today) return showErr(t("e_past"), "from");
       if (d.from && d.to && d.to <= d.from) return showErr(t("e_dates"), "to");
       const picked = f._order.map(id => C.find(c => c.id === id)).filter(Boolean);
       d.cabin = picked.length ? picked[0].id : "";
@@ -341,12 +345,14 @@ function renderHome() {
         <p class="lead">${t("rev_lead")}</p>
       </div>
       <div class="rev-grid">
+        <div class="rev-main">
         <div class="rev-score"><span class="rev-num"><span class="rev-big">${num(avg)}</span><span class="rev-of">/ 5</span></span>
           <span class="rev-stars" aria-hidden="true">★★★★★</span><span class="rev-n">${t("rev_count").replace("{n}", n)}</span></div>
+          <ul class="rev-cabins">${rated.map(c => `<li><a href="${esc(c.id)}.html">${esc(c.name)}</a><span><b>★</b> ${num(c.rating.score)} <small>(${c.rating.count})</small></span></li>`).join("")}</ul>
+        </div>
         <ul class="rev-cats">${rv.categories.map(([k, v]) => `<li><span>${t(k)}</span><span class="bar"><i style="width:${(v / 5) * 100}%"></i></span><b>${num(v)}</b></li>`).join("")}</ul>
-        <ul class="rev-cabins">${rated.map(c => `<li><a href="${esc(c.id)}.html">${esc(c.name)}</a><span><b>★</b> ${num(c.rating.score)} <small>(${c.rating.count})</small></span></li>`).join("")}</ul>
       </div>
-      ${rv.quotes && rv.quotes.length ? `<div class="quotes">${rv.quotes.map(q => `<figure class="quote rv"><blockquote>”${esc(q.text)}”</blockquote><figcaption>${esc(q.name)}${q.date ? `, ${esc(L(q.date))}` : ""}${q.cabin ? ` · ${esc((C.find(c => c.id === q.cabin) || {}).name || "")}` : ""}</figcaption></figure>`).join("")}</div>` : ""}
+      ${rv.quotes && rv.quotes.length ? `<div class="qwrap rv"><div class="quotes qscroll" tabindex="0" aria-label="${t("rev_title")}">${rv.quotes.map(q => `<figure class="quote"><blockquote>”${esc(q.text)}”</blockquote><figcaption>${esc(q.name)}${q.date ? `, ${esc(L(q.date))}` : ""}${q.cabin ? ` · ${esc((C.find(c => c.id === q.cabin) || {}).name || "")}` : ""}</figcaption></figure>`).join("")}</div><div class="qnav"><button type="button" class="qb" data-d="-1" aria-label="${t("qprev")}">‹</button><button type="button" class="qb" data-d="1" aria-label="${t("qnext")}">›</button></div></div>` : ""}
       <p class="small rev-src">${t("rev_src").replace("{d}", esc(L(rv.updated)))}${lang === "en" ? " " + t("rev_lang") : ""}</p>`;
   } else revEl.closest("section").hidden = true;
   document.getElementById("trips").innerHTML = TRIPS.map(([k, km, tm]) => `<li><span>${t(k)}</span><b>${km}</b><em>${tm}</em></li>`).join("");
@@ -562,6 +568,22 @@ function mobileBar() {
 }
 
 /* ---------- Käynnistys ---------- */
+function quotes() {
+  document.querySelectorAll(".quote blockquote").forEach(b => {
+    if (b.scrollHeight <= b.clientHeight + 2) return;
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "qmore"; btn.textContent = t("rev_more");
+    btn.onclick = () => { const o = b.classList.toggle("open"); btn.textContent = t(o ? "rev_less" : "rev_more"); };
+    b.after(btn);
+  });
+  document.querySelectorAll(".qwrap").forEach(w => {
+    const s = w.querySelector(".qscroll"), bs = w.querySelectorAll(".qb");
+    const upd = () => { bs[0].disabled = s.scrollLeft < 5; bs[1].disabled = s.scrollLeft + s.clientWidth > s.scrollWidth - 5; w.classList.toggle("fits", s.scrollWidth <= s.clientWidth + 5); };
+    bs.forEach(b => b.onclick = () => { const q = s.querySelector(".quote"); s.scrollBy({ left: +b.dataset.d * (q.offsetWidth + 20), behavior: "smooth" }); });
+    s.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  });
+}
+
 function render() {
   document.documentElement.lang = lang;
   document.getElementById("hdr").innerHTML = header();
@@ -570,6 +592,7 @@ function render() {
   else if (page === "tietosuoja") renderPrivacy();
   else { const c = C.find(x => x.id === page); if (c) renderCabin(c); }
   bindForms();
+  quotes();
   const top = document.getElementById("top"), burger = top.querySelector(".burger");
   burger.onclick = () => { const o = top.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
   top.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => { top.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));

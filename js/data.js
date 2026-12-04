@@ -65,8 +65,7 @@ window.SITE = {
     ["restaurant", "200 m"],
     ["bus", "100–150 m"],
     ["shop", "400–600 m"],
-    ["ski", "1,7 km"],
-    ["airport", "28 km"]
+    ["ski", "1,7 km"]
   ]
 };
 
@@ -109,7 +108,7 @@ window.CABINS = [
       en: ["Ground floor: kitchen & living room, bathroom & WC, sauna", "Upstairs: open loft (2 beds, desk)", "Upstairs: bedroom with double bed"]
     },
     amenities: ["sauna", "fireplace", "heatpump", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "console", "games", "skiwax", "sleds", "gate", "parking"],
-    distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"], ["airport", "28 km"]],
+    distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"]],
     images: [
       "kuvat/usva/01-keittio-poyta.jpg",
       "kuvat/usva/02-olohuone.jpg",
@@ -161,7 +160,7 @@ window.CABINS = [
       en: ["Ground floor: kitchen & living room, bathroom & WC, sauna", "Upstairs: open loft (2 beds, desk)", "Upstairs: bedroom with double bed"]
     },
     amenities: ["sauna", "fireplace", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "console", "skiwax", "parking"],
-    distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"], ["airport", "28 km"]],
+    distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"]],
     images: [
       "kuvat/pyry/02-takka-keittio.jpg",
       "kuvat/pyry/01-sohva.jpg",
@@ -214,7 +213,7 @@ window.CABINS = [
       en: ["Ground floor: kitchen & living room, bathroom & WC, sauna", "Loft: 160 cm bed and 80 cm mattress", "Ground floor: sofa bed for an extra guest"]
     },
     amenities: ["sauna", "fireplace", "heatpump", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "games", "skiwax", "sleds", "parking"],
-    distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"], ["airport", "28 km"]],
+    distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"]],
     images: [
       "kuvat/halla/01-keittio.jpg",
       "kuvat/halla/02-sohva.jpg",
@@ -262,7 +261,7 @@ window.CABINS = [
       en: ["Ground floor: kitchen & living room, bedroom, WC, bathroom, sauna", "Upstairs: open loft (2 beds), lounge", "Upstairs: bedroom and second WC"]
     },
     amenities: ["sauna", "fireplace", "heatpump", "induction", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "console", "games", "twowc", "skiwax", "gate", "parking"],
-    distances: [["trail", "160 m"], ["bus", "100 m"], ["shop", "400 m"], ["snowmobile", "400 m"], ["ski", "1,7 km"], ["airport", "28 km"]],
+    distances: [["trail", "160 m"], ["bus", "100 m"], ["shop", "400 m"], ["snowmobile", "400 m"], ["ski", "1,7 km"]],
     images: [
       "kuvat/taiga/01-keittio.jpg",
       "kuvat/taiga/02-olohuone-ylhaalta.jpg",
