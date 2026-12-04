@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saariselän Lomahuoneistot</title>
+<meta name="description" content="Neljä viihtyisää, remontoitua lomahuoneistoa Saariselän keskustassa. Oma sauna ja takka, ladut ja palvelut kävelymatkan päässä.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/hero-poster.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2f2c4a">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="home">
+<div class="pt" aria-hidden="true"><span></span></div>
+<div id="hdr"></div>
+
+<main>
+  <!-- 1. HERO: taustavideo -->
+  <section class="hero">
+    <div class="hero-media"><video id="herovideo" muted playsinline preload="none" poster="media/hero-poster.jpg" aria-hidden="true"></video></div>
+    <div class="hero-in">
+      <h1 data-i18n="hero_title">Tervetuloa lomalle Saariselälle</h1>
+      <p data-i18n="hero_sub"></p>
+      <a class="btn accent" href="#mokit" data-i18n="hero_cta">Valitse mökkisi</a>
+    </div>
+  </section>
+
+  <!-- 2. ESITTELYLAUSE + MÖKIT -->
+  <section class="band sand" id="mokit">
+    <div class="wrap">
+      <p class="statement rv" data-i18n="statement"></p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- 4. HUONEISTOT (kuvat vasemmalla, teksti oikealla) -->
+  <section class="band linen" id="huoneistot">
+    <div class="wrap split rev">
+      <div class="split-text rv">
+        <span class="label" data-i18n="apt_label"></span>
+        <h2 data-i18n="apt_title"></h2>
+        <p data-i18n="apt_p1"></p>
+        <p data-i18n="apt_p2"></p>
+        <div class="btns">
+          <a class="btn" href="#mokit"><span data-i18n="apt_btn"></span> ›</a>
+          <a class="btn ghost" href="#yhteys"><span data-i18n="nav_book"></span> ›</a>
+        </div>
+      </div>
+      <div class="split-media rv" id="aptSlider"></div>
+    </div>
+  </section>
+
+  <!-- 3. SAARISELKÄ (teksti vasemmalla, kuvat oikealla) -->
+  <section class="band" id="sijainti">
+    <div class="wrap split">
+      <div class="split-text rv">
+        <span class="label" data-i18n="loc_label"></span>
+        <h2 data-i18n="loc_title"></h2>
+        <p data-i18n="loc_lead"></p>
+        <ul class="dist" id="dist"></ul>
+        <a class="btn ghost" id="map" href="#" target="_blank" rel="noopener"><span data-i18n="loc_map"></span> ›</a>
+      </div>
+      <div class="split-media rv" id="areaSlider"></div>
+    </div>
+  </section>
+
+  <!-- 4b. SAARISELÄN PARHAAT PALAT -->
+  <section class="band linen" id="lahella">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="label" data-i18n="hl_label"></span><h2 data-i18n="hl_title"></h2></div>
+        <p class="lead" data-i18n="hl_lead"></p>
+      </div>
+      <div class="facts-grid" id="highlights"></div>
+    </div>
+  </section>
+
+  <!-- 5. TEKEMISTÄ -->
+  <section class="band dark" id="tekemista">
+    <div class="wrap">
+      <div class="center-head rv">
+        <span class="label" data-i18n="do_label"></span>
+        <h2 data-i18n="do_title"></h2>
+        <p data-i18n="do_lead"></p>
+      </div>
+      <div class="seasons" id="seasons"></div>
+    </div>
+  </section>
+
+  <!-- 6. SAAPUMINEN -->
+  <section class="band sand" id="saapuminen">
+    <div class="wrap split">
+      <div class="split-text rv">
+        <span class="label" data-i18n="arr_label"></span>
+        <h2 data-i18n="arr_title"></h2>
+        <p data-i18n="arr_p"></p>
+      </div>
+      <ul class="trips rv" id="trips"></ul>
+    </div>
+  </section>
+
+  <!-- 6b. VIERAIDEN ARVIOT -->
+  <section class="band" id="arviot">
+    <div class="wrap">
+      <div class="rev rv" id="reviews"></div>
+    </div>
+  </section>
+
+  <!-- 7. YHTEYSTIEDOT -->
+  <section class="band contact" id="yhteys">
+    <div class="wrap">
+      <div class="rv">
+        <span class="label" data-i18n="contact_label"></span>
+        <h2 data-i18n="contact_title"></h2>
+        <p class="lead" data-i18n="contact_lead"></p>
+        <div class="cinfo" id="cinfo"></div>
+      </div>
+      <div class="form-card rv" id="form"></div>
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
