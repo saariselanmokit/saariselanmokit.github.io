@@ -19,10 +19,10 @@ const T = {
     apt_btn: "Valitse mökki",
     hl_label: "Lähellä", hl_title: "Saariselän parhaat palat", hl_lead: "Lapin tunnetuimpia talvielämyksiä aivan huoneistojen lähellä.",
     h1_n: "1,3–2 km", h1_t: "Suomen pisin pulkkamäki", h1_d: "Mäki lähtee Kaunispään huipulta, jonne pääsee tuolihissillä tai autolla. Mäessä kisataan vuosittain jopa pulkkamäen MM-kisat.",
-    h2_n: "6 hissiä", h2_t: "Laskettelurinteet", h2_d: "Kaunispään ja Iisakkipään rinteillä on noin 18 km laskettavaa kaikentasoisille. Pisin rinne on noin 2 km, ja osa rinteistä on valaistu.",
-    h3_n: "150+ km", h3_t: "Huolletut ladut", h3_d: "Saariselkä tunnetaan erinomaisista laduistaan. Valaistu päälatu kulkee Kiilopäälle, ja kausi jatkuu usein lokakuun lopulta toukokuulle.",
+    h2_n: "6 hissiä", h2_t: "Laskettelu­rinteet", h2_d: "Rinteitä on kahdella tunturilla, Kaunispäällä ja Iisakkipäällä, ja ne sopivat kaikentasoisille. Pisin rinne on noin 1,8 km, ja osa rinteistä on valaistu.",
+    h3_n: "~200 km", h3_t: "Huolletut ladut", h3_d: "Saariselän, Kiilopään ja Kakslauttasen ympärillä on yhteensä noin 200 km huollettuja latuja. Valaistu päälatu kulkee Kiilopäälle, ja ladut huolletaan usein lokakuun lopulta toukokuulle.",
     h4_n: "438 m", h4_t: "Kaunispään huippu", h4_d: "Saariselän tunnetuimman tunturin laelle pääsee kävellen, hiihtäen, autolla tai hissillä. Huipulta avautuvat laajat tunturimaisemat.",
-    h5_n: "~10 km", h5_t: "Kiilopää ja kansallispuisto", h5_d: "Urho Kekkosen kansallispuisto alkaa kylän vierestä. Kiilopäälle on keskustasta noin 10 km helppoja latuja.",
+    h5_n: "~10 km", h5_t: "Kiilopää ja kansallispuisto", h5_d: "Urho Kekkosen kansallispuisto alkaa aivan kylän vierestä. Kiilopäälle on keskustasta linnuntietä noin 10 km, ja sinne johtaa valaistu päälatu.",
     h6_n: "Syys–maalis", h6_t: "Revontulikausi", h6_d: "Revontulia voi nähdä syyskuusta maaliskuuhun. Parhaat näkymät ovat kylän valojen ulkopuolella, esimerkiksi tunturin laella.",
     do_label: "Tekemistä", do_title: "Saariselkä joka vuodenaikaan",
     do_lead: "Tunturit, kansallispuisto ja kylän palvelut tarjoavat tekemistä ympäri vuoden.",
@@ -71,10 +71,10 @@ const T = {
     apt_btn: "Choose a cabin",
     hl_label: "Nearby", hl_title: "The best of Saariselkä", hl_lead: "Some of Lapland's best-known winter experiences, right next to the apartments.",
     h1_n: "1.3–2 km", h1_t: "Finland's longest toboggan run", h1_d: "The run starts from the top of Kaunispää, which you can reach by chairlift or by car. It even hosts the annual Sledding World Championships.",
-    h2_n: "6 lifts", h2_t: "Downhill skiing", h2_d: "The slopes of Kaunispää and Iisakkipää offer around 18 km of skiing for all levels. The longest run is about 2 km, and some slopes are floodlit.",
-    h3_n: "150+ km", h3_t: "Groomed ski tracks", h3_d: "Saariselkä is famous for its ski tracks. A floodlit main track runs to Kiilopää, and the season often lasts from late October to May.",
+    h2_n: "6 lifts", h2_t: "Downhill skiing", h2_d: "The slopes on two fells, Kaunispää and Iisakkipää, suit all levels. The longest run is about 1.8 km, and some slopes are floodlit.",
+    h3_n: "~200 km", h3_t: "Groomed ski tracks", h3_d: "Around Saariselkä, Kiilopää and Kakslauttanen there are roughly 200 km of groomed ski tracks. A floodlit main track runs to Kiilopää, and the tracks are often maintained from late October to May.",
     h4_n: "438 m", h4_t: "Kaunispää summit", h4_d: "Saariselkä's best-known fell can be climbed on foot or skis, or reached by car or lift. The top offers wide views over the fells.",
-    h5_n: "~10 km", h5_t: "Kiilopää & the national park", h5_d: "Urho Kekkonen National Park begins right next to the village. Kiilopää is about 10 km away along easy ski tracks.",
+    h5_n: "~10 km", h5_t: "Kiilopää & the national park", h5_d: "Urho Kekkonen National Park begins right next to the village. Kiilopää is about 10 km away as the crow flies, with a floodlit main track leading there.",
     h6_n: "Sep–Mar", h6_t: "Northern Lights season", h6_d: "The Northern Lights can be seen from September to March. The best views are away from the village lights, for example on a fell top.",
     do_label: "Things to do", do_title: "Saariselkä in every season",
     do_lead: "The fells, the national park and the village's services offer something to do all year round.",
@@ -183,7 +183,7 @@ function header() {
   <div class="top-in">
     <a class="brand" href="index.html">${logo}<span>${esc(brand())}</span></a>
     <nav class="nav" id="nav" aria-label="${t("menu")}">
-      <a href="${p}#mokit">${t("nav_cabins")}</a>
+      <a href="${p}#valitse">${t("nav_cabins")}</a>
       <a href="${p}#sijainti">${t("nav_location")}</a>
       <a href="${p}#tekemista">${t("nav_todo")}</a>
       <a href="${p}#yhteys">${t("nav_contact")}</a>
@@ -403,28 +403,28 @@ function lightbox(list, start, onClose) {
 /* ---------- Tietosuojaseloste ---------- */
 const PRIVACY = {
   fi: {
-    title: "Tietosuojaseloste", updated: "Päivitetty 4.12.2026",
+    title: "Tietosuojaseloste", updated: "Päivitetty 23.12.2026",
     lead: "Tässä selosteessa kerrotaan, miten käsittelemme henkilötietoja, joita saamme tiedusteluista ja varauksista. Seloste on laadittu EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti.",
     s: [
       ["Rekisterinpitäjä", "{name}<br>Sähköposti: {email}<br>Puhelin: {phone}<br>Tietosuojaa koskevat kysymykset voit lähettää samaan osoitteeseen."],
       ["Mitä tietoja käsittelemme", "Tiedot, jotka annat itse tiedustelulomakkeella, sähköpostissa tai puhelimessa: nimi, sähköpostiosoite, puhelinnumero (vapaaehtoinen), toivotut päivät, henkilömäärä, toivotut mökit ja viestisi sisältö. Varauksen yhteydessä lisäksi varauksen ja maksun hoitamiseen tarvittavat tiedot."],
       ["Mihin tietoja käytetään", "Tietoja käytetään vain tiedusteluihisi vastaamiseen sekä varausten sopimiseen ja hoitamiseen. Emme käytä tietoja markkinointiin emmekä myy tai luovuta niitä muille."],
       ["Käsittelyn peruste", "Käsittely perustuu toimenpiteisiin, jotka tehdään pyynnöstäsi ennen sopimuksen tekemistä sekä sopimuksen täyttämiseen (GDPR 6 artikla 1 b). Varauksiin liittyviä tietoja säilytetään myös lakisääteisten velvoitteiden, kuten verotuksen, vuoksi (6 artikla 1 c)."],
-      ["Palvelut, joita käytämme", "<b>Web3Forms</b> (Web3Creative, Intia) välittää tiedustelulomakkeen tiedot sähköpostiimme. <b>Gmail</b> (Google) on sähköpostipalvelumme, jossa tiedustelut säilytetään. Sivusto toimii <b>GitHub Pages</b> -palvelussa (GitHub, Yhdysvallat), jonka palvelimet kirjaavat teknisiä tietoja, kuten IP-osoitteen. Sivuston kirjasimet ladataan <b>Google Fonts</b> -palvelusta, jolloin selaimesi IP-osoite välittyy Googlelle. Osa näistä palveluista käsittelee tietoja EU:n ja ETA-alueen ulkopuolella. Palveluntarjoajat käyttävät siirroissa EU:n hyväksymiä suojakeinoja, kuten vakiosopimuslausekkeita."],
+      ["Palvelut, joita käytämme", "<b>Web3Forms</b> (Web3Creative, Intia) välittää tiedustelulomakkeen tiedot sähköpostiimme. <b>Gmail</b> (Google) on sähköpostipalvelumme, jossa tiedustelut säilytetään. Sivusto toimii <b>GitHub Pages</b> -palvelussa (GitHub, Yhdysvallat), jonka palvelimet kirjaavat teknisiä tietoja, kuten IP-osoitteen. Osa näistä palveluista käsittelee tietoja EU:n ja ETA-alueen ulkopuolella. Palveluntarjoajat käyttävät siirroissa EU:n hyväksymiä suojakeinoja, kuten vakiosopimuslausekkeita."],
       ["Säilytysaika", "Tiedustelut, joista ei synny varausta, poistetaan viimeistään 12 kuukauden kuluttua. Varauksiin liittyvät tiedot säilytetään niin kauan kuin verotus ja kirjanpito edellyttävät."],
       ["Evästeet", "Sivusto ei käytä evästeitä eikä kävijäseurantaa. Selaimeesi tallennetaan vain valitsemasi kieli ja sivun vierityskohta, jotta sivu toimii sujuvasti."],
       ["Sinun oikeutesi", "Sinulla on oikeus tarkastaa sinusta tallennetut tiedot sekä pyytää niiden oikaisua tai poistamista, rajoittaa niiden käsittelyä ja vastustaa käsittelyä. Ota yhteyttä rekisterinpitäjään. Jos katsot, että tietojasi käsitellään lainvastaisesti, voit tehdä valituksen tietosuojavaltuutetun toimistolle (tietosuoja.fi)."]
     ]
   },
   en: {
-    title: "Privacy policy", updated: "Updated 4 December 2026",
+    title: "Privacy policy", updated: "Updated 23 December 2026",
     lead: "This policy explains how we handle the personal data we receive through enquiries and bookings. It has been prepared in accordance with the EU General Data Protection Regulation (GDPR).",
     s: [
       ["Data controller", "{name}<br>Email: {email}<br>Phone: {phone}<br>You can send any questions about privacy to the same address."],
       ["What data we process", "The information you give us yourself through the enquiry form, by email or by phone: name, email address, phone number (optional), preferred dates, number of guests, preferred cabins and the content of your message. For bookings, also the details needed to handle the booking and payment."],
       ["What we use it for", "We use the data only to answer your enquiries and to arrange and manage bookings. We do not use it for marketing, and we do not sell or share it with others."],
       ["Legal basis", "Processing is based on steps taken at your request before entering into a contract and on performing the contract (GDPR Article 6(1)(b)). Booking records are also kept to meet legal obligations such as taxation (Article 6(1)(c))."],
-      ["Services we use", "<b>Web3Forms</b> (Web3Creative, India) forwards the enquiry form to our email. <b>Gmail</b> (Google) is our email service, where enquiries are stored. The website is hosted on <b>GitHub Pages</b> (GitHub, United States), whose servers log technical data such as IP addresses. The website's fonts are loaded from <b>Google Fonts</b>, which means your browser's IP address is passed to Google. Some of these services process data outside the EU/EEA. The providers use EU-approved safeguards such as standard contractual clauses for these transfers."],
+      ["Services we use", "<b>Web3Forms</b> (Web3Creative, India) forwards the enquiry form to our email. <b>Gmail</b> (Google) is our email service, where enquiries are stored. The website is hosted on <b>GitHub Pages</b> (GitHub, United States), whose servers log technical data such as IP addresses. Some of these services process data outside the EU/EEA. The providers use EU-approved safeguards such as standard contractual clauses for these transfers."],
       ["Retention", "Enquiries that do not lead to a booking are deleted within 12 months at the latest. Booking records are kept for as long as taxation and accounting require."],
       ["Cookies", "The website uses no cookies and no visitor tracking. Only your chosen language and scroll position are stored in your browser so that the site works smoothly."],
       ["Your rights", "You have the right to access the data we hold about you, to have it corrected or deleted, to restrict its processing and to object to processing. Please contact the data controller. If you believe your data is being processed unlawfully, you can lodge a complaint with the Finnish Data Protection Ombudsman (tietosuoja.fi)."]
@@ -448,7 +448,7 @@ function renderCabin(c) {
   const slides = Array.from({ length: n }, (_, i) => c.images.length ? photo(c.images[i], `${c.name} – ${i + 1}/${n}`) : ph(c, ["media/hero.jpg", "media/maisema1.jpg", "media/maisema2.jpg", "media/maisema3.jpg"][i % 4]));
   document.getElementById("main").innerHTML = `
   <section class="band cabin-head"><div class="wrap">
-    <a class="back rv" href="index.html#mokit">${ic("left")}${t("back")}</a>
+    <a class="back rv" href="index.html#valitse">${ic("left")}${t("back")}</a>
     <h1 class="rv" style="--d:120ms">${esc(c.name)}</h1>
     <p class="lead rv" style="--d:220ms">${esc(L(c.short))}</p>
     <ul class="facts rv" style="--d:320ms">
@@ -512,14 +512,22 @@ function heroVideo(v) {
   let i = 0;
   v.muted = true; v.defaultMuted = true; v.playsInline = true;
   v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.setAttribute("autoplay", "");
-  const tryPlay = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const tryPlay = () => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   // Jos puhelin estää automaattisen toiston, käynnistetään video ensimmäisestä kosketuksesta tai rullauksesta
   const kick = () => { if (v.paused) tryPlay(); };
-  ["touchstart", "pointerdown", "scroll", "keydown"].forEach(ev => addEventListener(ev, kick, { once: true, passive: true }));
+  ["touchstart", "touchend", "pointerdown", "click", "scroll", "keydown"].forEach(ev => addEventListener(ev, kick, { once: true, passive: true }));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
-  const load = n => { const it = list[n]; v.poster = it.poster || ""; v.src = mobile && it.mobile ? it.mobile : it.src; tryPlay(); };
+  addEventListener("pageshow", kick);
+  // iPhone: yritetään uudelleen heti kun video on valmis, sekä muutaman sekunnin ajan
+  ["loadedmetadata", "loadeddata", "canplay", "suspend", "stalled"].forEach(ev => v.addEventListener(ev, kick));
+  let tries = 0; const retry = setInterval(() => { if (!v.paused || ++tries > 12) return clearInterval(retry); kick(); }, 400);
+  const want = n => { const it = list[n]; return mobile && it.mobile ? it.mobile : it.src; };
+  const load = n => { const it = list[n]; v.poster = it.poster || ""; const s = want(n); if (!(v.getAttribute("src") || "").endsWith(s)) v.src = s; tryPlay(); };
   v.loop = list.length === 1;
-  v.addEventListener("playing", () => v.classList.add("on"));
+  const hm = v.parentNode;
+  // Jos puhelin ei käynnistä videota itse, taustakuva liikkuu hiljalleen kunnes video lähtee käyntiin
+  setTimeout(() => { if (v.paused) hm.classList.add("still"); }, 1500);
+  v.addEventListener("playing", () => { v.classList.add("on"); hm.classList.add("live"); });
   v.addEventListener("ended", () => { v.classList.remove("on"); setTimeout(() => { i = (i + 1) % list.length; load(i); }, 600); });
   load(0);
 }

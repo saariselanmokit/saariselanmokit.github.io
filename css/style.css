@@ -1,3 +1,9 @@
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/barlow-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 /*
 VOICE: rauhallinen, maanläheinen ja laadukas – kuin lappilaisen boutique-majoituksen esite
 IDEA: kaamoksen hiljaisuus ja tunturikylän lämpö; mallina Jänkä Resortin kaltainen rakenne
@@ -157,7 +163,7 @@ html.js .rv.in{opacity:1;transform:none}
 .facts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .fact{background:var(--cream);border-radius:14px;padding:28px 26px 26px;box-shadow:0 1px 3px rgba(31,29,51,.05),0 10px 30px rgba(31,29,51,.07);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .fact:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(31,29,51,.06),0 20px 44px rgba(31,29,51,.12)}
-.fact h3{font-size:clamp(28px,2.6vw,34px);line-height:1.05;color:var(--copper);margin-bottom:10px}
+.fact h3{font-size:clamp(26px,2.3vw,32px);line-height:1.05;color:var(--copper);margin-bottom:10px}
 .fact-n{display:inline-block;font:500 19px/1 var(--cond);letter-spacing:.04em;color:var(--ink);background:var(--sand);padding:7px 12px;border-radius:20px;margin-bottom:14px;white-space:nowrap}
 .fact p{margin:0;font-size:15.5px;color:var(--muted)}
 
@@ -421,3 +427,9 @@ html.noscroll{overflow:hidden}
 .contact .form-card{background:#fff;box-shadow:0 14px 40px rgba(42,39,66,.12)}
 @media (max-width:360px){.hero h1{font-size:40px;overflow-wrap:anywhere}}
 h1,h2,h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+
+/* iPhone: piilotettu (opacity:0) video ei käynnisty itsestään, joten kosketuslaitteilla video on aina näkyvissä (poster = sama kuva) */
+@media (hover:none){.hero video{opacity:1;transition:none}}
+@keyframes breathe{from{transform:scale(1.1)}to{transform:scale(1.03)}}
+@media (prefers-reduced-motion:no-preference){.hero-media.still{animation:breathe 16s ease-in-out infinite alternate}.hero-media.live{animation-play-state:paused}}
+.anchor{display:block;height:0;scroll-margin-top:24px}
