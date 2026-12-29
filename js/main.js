@@ -627,19 +627,22 @@ async function formCal(f) {
   const wd = Array.from({ length: 7 }, (_, i) => wf.format(new Date(Date.UTC(2024, 0, 1 + i))));
   const upd = d.updated ? new Date(d.updated) : null;
   const stale = !upd || (now - upd) > 3 * DAY;
-  let off = 0, busy = new Set(), curId = "";
-  const mkBusy = id => { const s = new Set(); d.cabins[id].forEach(([a, b]) => { for (let x = utc(a); x < utc(b); x = new Date(x.getTime() + DAY)) s.add(ymd(x)); }); return s; };
-  const freeRange = (a, b) => { for (let x = utc(a); x < utc(b); x = new Date(x.getTime() + DAY)) if (busy.has(ymd(x))) return false; return true; };
+  let off = 0, tab = "";
+  const cache = {};
+  const busyOf = id => cache[id] || (cache[id] = (() => { const s = new Set(); (d.cabins[id] || []).forEach(([a, b]) => { for (let x = utc(a); x < utc(b); x = new Date(x.getTime() + DAY)) s.add(ymd(x)); }); return s; })());
+  const freeRange = (id, a, b) => { const bs = busyOf(id); for (let x = utc(a); x < utc(b); x = new Date(x.getTime() + DAY)) if (bs.has(ymd(x))) return false; return true; };
   const nights = (a, b) => Math.round((utc(b) - utc(a)) / DAY);
   const val = () => [f.elements.from.value, f.elements.to.value];
+  const nameOf = id => (C.find(c => c.id === id) || {}).name;
   const render = () => {
-    const id = f._order[0];
-    if (!id) { host.hidden = false; curId = ""; host.innerHTML = `<p class="av-hint">${t("av_choose")}</p>`; return; }
-    if (!Array.isArray(d.cabins[id])) { host.hidden = true; return; }
-    if (id !== curId) { curId = id; busy = mkBusy(id); off = 0; }
+    const ids = f._order.filter(id => Array.isArray(d.cabins[id]));
+    if (!f._order.length) { host.hidden = false; host.innerHTML = `<p class="av-hint">${t("av_choose")}</p>`; return; }
+    if (!ids.length) { host.hidden = true; return; }
+    if (!ids.includes(tab)) { tab = ids[0]; off = 0; }
+    const busy = busyOf(tab);
     host.hidden = false;
     const [from, to] = val();
-    const canTo = day => from && !to && day > from && freeRange(from, day);
+    const canTo = day => from && !to && day > from && freeRange(tab, from, day);
     const first = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1 + off, 1));
     const lead = (first.getUTCDay() + 6) % 7, dim = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
     let cells = "<span></span>".repeat(lead);
@@ -650,14 +653,15 @@ async function formCal(f) {
       const cls = ["day", past ? "past" : b ? "busy" : "free", isEnd ? "sel" : "", mid ? "mid" : "", ok ? "" : "off"].join(" ");
       cells += `<button type="button" class="${cls}" data-d="${day}"${ok ? "" : " disabled"} aria-label="${fmtDate(day)}${b ? ", " + t("av_busy") : ""}">${k}</button>`;
     }
-    const name = (C.find(c => c.id === id) || {}).name;
+    const tabs = ids.length > 1 ? `<div class="av-tabs" role="tablist">${ids.map((id, i) => `<button type="button" role="tab" data-c="${esc(id)}" aria-selected="${id === tab}">${esc(nameOf(id))}${i === 0 ? ` <small>${t("m_first").toLowerCase()}</small>` : ""}</button>`).join("")}</div>` : "";
+    const sum = to && ids.length > 1 ? `<p class="av-sum">${ids.map(id => `<span class="${freeRange(id, from, to) ? "ok" : "no"}"><b>${esc(nameOf(id))}:</b> ${freeRange(id, from, to) ? t("av_free").toLowerCase() : t("av_busy").toLowerCase()}</span>`).join("")}</p>` : "";
     const status = to ? `<b>${esc(t("av_pick").replace("{a}", fmtDate(from)).replace("{b}", fmtDate(to)).replace("{n}", nights(from, to)))}</b> <button type="button" class="av-clear">${t("av_clear")}</button>`
       : `<span>${esc(from ? t("av_pick_to") : t("av_pick_from"))}</span>${from ? ` <button type="button" class="av-clear">${t("av_clear")}</button>` : ""}`;
-    host.innerHTML = `<div class="av-head"><button type="button" class="av-nav" data-n="-1" aria-label="${t("av_prev")}"${off <= 0 ? " disabled" : ""}>‹</button><div><b>${esc(mf.format(first))}</b><small>${esc(t("av_showing").replace("{c}", name))}</small></div><button type="button" class="av-nav" data-n="1" aria-label="${t("av_next")}"${off >= 11 ? " disabled" : ""}>›</button></div>
+    host.innerHTML = `${tabs}<div class="av-head"><button type="button" class="av-nav" data-n="-1" aria-label="${t("av_prev")}"${off <= 0 ? " disabled" : ""}>‹</button><div><b>${esc(mf.format(first))}</b>${ids.length > 1 ? "" : `<small>${esc(t("av_showing").replace("{c}", nameOf(tab)))}</small>`}</div><button type="button" class="av-nav" data-n="1" aria-label="${t("av_next")}"${off >= 11 ? " disabled" : ""}>›</button></div>
       <div class="wds">${wd.map(w => `<i>${esc(w)}</i>`).join("")}</div><div class="days">${cells}</div>
       <div class="av-legend"><span><i class="lg free"></i>${t("av_free")}</span><span><i class="lg busy"></i>${t("av_busy")}</span><span><i class="lg sel"></i>${t("av_sel")}</span></div>
-      <p class="av-pick" aria-live="polite">${status}</p>
-      <p class="small">${t("av_note")}${upd ? " " + t("av_upd").replace("{d}", upd.toLocaleDateString(loc)) + "." : ""}${stale ? ` <b>${t("av_stale")}</b>` : ""}${id === "taiga" ? " " + t("av_taiga") : ""}</p>`;
+      <p class="av-pick" aria-live="polite">${status}</p>${sum}
+      <p class="small">${t("av_note")}${upd ? " " + t("av_upd").replace("{d}", upd.toLocaleDateString(loc)) + "." : ""}${stale ? ` <b>${t("av_stale")}</b>` : ""}${ids.includes("taiga") ? " " + t("av_taiga") : ""}</p>`;
   };
   const setDates = (a, b) => {
     f.elements.from.value = a; f.elements.from.dispatchEvent(new Event("change", { bubbles: true }));
@@ -666,10 +670,11 @@ async function formCal(f) {
   host.onclick = e => {
     const nav = e.target.closest(".av-nav");
     if (nav) { off = Math.min(11, Math.max(0, off + +nav.dataset.n)); render(); return; }
+    const tb = e.target.closest(".av-tabs button"); if (tb) { tab = tb.dataset.c; render(); return; }
     if (e.target.closest(".av-clear")) { setDates("", ""); render(); return; }
     const b = e.target.closest(".day"); if (!b || b.disabled) return;
     const day = b.dataset.d, [from, to] = val();
-    if (from && !to && day > from && freeRange(from, day)) setDates(from, day);
+    if (from && !to && day > from && freeRange(tab, from, day)) setDates(from, day);
     else setDates(day, "");
     render();
   };
