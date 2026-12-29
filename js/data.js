@@ -81,6 +81,7 @@ window.SITE = {
 window.CABINS = [
   {
     id: "usva",
+    pets: true,
     name: "Usva",
     rating: { score: 5.0, count: 15 },  // Nettimökki, päivitetty 12/2026
     focus: 20,
@@ -107,7 +108,7 @@ window.CABINS = [
       fi: ["Alakerta: keittiö-olohuone, kylpyhuone ja WC, sauna", "Yläkerta: avoin parvi (2 sänkyä, työpöytä)", "Yläkerta: makuuhuone, parisänky"],
       en: ["Ground floor: kitchen & living room, bathroom & WC, sauna", "Upstairs: open loft (2 beds, desk)", "Upstairs: bedroom with double bed"]
     },
-    amenities: ["sauna", "fireplace", "heatpump", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "console", "games", "skiwax", "sleds", "gate", "parking"],
+    amenities: ["sauna", "pets", "fireplace", "heatpump", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "console", "games", "skiwax", "sleds", "gate", "parking"],
     distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"]],
     images: [
       "kuvat/usva/01-keittio-poyta.jpg",
@@ -186,6 +187,7 @@ window.CABINS = [
   },
   {
     id: "halla",
+    pets: true,
     name: "Halla",
     rating: { score: 4.98, count: 8 },  // Nettimökki, päivitetty 12/2026
     focus: 70,
@@ -212,7 +214,7 @@ window.CABINS = [
       fi: ["Alakerta: keittiö-olohuone, kylpyhuone ja WC, sauna", "Parvi: 160 cm sänky ja 80 cm patja", "Alakerta: vuodesohva lisähenkilölle"],
       en: ["Ground floor: kitchen & living room, bathroom & WC, sauna", "Loft: 160 cm bed and 80 cm mattress", "Ground floor: sofa bed for an extra guest"]
     },
-    amenities: ["sauna", "fireplace", "heatpump", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "games", "skiwax", "sleds", "parking"],
+    amenities: ["sauna", "pets", "fireplace", "heatpump", "dishwasher", "washer", "dryingcab", "wifi", "smarttv", "games", "skiwax", "sleds", "parking"],
     distances: [["trail", "200 m"], ["restaurant", "200 m"], ["bus", "150 m"], ["shop", "600 m"], ["ski", "1,7 km"]],
     images: [
       "kuvat/halla/01-keittio.jpg",

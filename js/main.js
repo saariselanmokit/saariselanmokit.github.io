@@ -38,7 +38,7 @@ const T = {
     contact_label: "Yhteystiedot", contact_title: "Tiedustelut",
     contact_lead: "Kysy vapaita aikoja ja hintoja suoraan meiltä. Kerro toivomasi päivät ja mökit, niin tarkistamme tilanteen ja vastaamme yleensä vuorokauden sisällä. Varaus on voimassa vasta, kun olemme vahvistaneet sen.",
     email: "Sähköposti", phone: "Puhelin", host: "Yhteyshenkilö", host_d: "{name} vastaa varauksiin ja kysymyksiin henkilökohtaisesti – soita tai laita viestiä.",
-    form_title: "Kysy vapaita aikoja", f_cabin: "Mökki", f_cabins_hint: "Valitse ensisijainen mökki. Voit lisätä muita mökkejä varavaihtoehdoiksi siltä varalta, että ensisijainen on varattu. Tarvitsetteko useamman mökin samaan aikaan? Kerro siitä viestissä.", m_first: "Ensisijainen", m_alt: "Varalla", f_any: "Mikä tahansa vapaa", f_from: "Saapuminen", f_to: "Lähtö", f_guests: "Henkilömäärä", f_name: "Nimi", f_msg: "Viesti (valinnainen)",
+    form_title: "Kysy vapaita aikoja", f_pet: "Lemmikki", f_pet_none: "Ei lemmikkiä", f_pet_dog: "Koira", f_pet_hint: "Koiran kanssa voit valita vain mökit, joissa lemmikki on sallittu.", f_nopet: "ei lemmikkejä", f_cabin: "Mökki", f_cabins_hint: "Valitse ensisijainen mökki. Voit lisätä muita mökkejä varavaihtoehdoiksi siltä varalta, että ensisijainen on varattu. Tarvitsetteko useamman mökin samaan aikaan? Kerro siitä viestissä.", m_first: "Ensisijainen", m_alt: "Varalla", f_any: "Mikä tahansa vapaa", f_from: "Saapuminen", f_to: "Lähtö", f_guests: "Henkilömäärä", f_name: "Nimi", f_msg: "Viesti (valinnainen)",
     f_send: "Lähetä tiedustelu", f_note: "Lomake avaa sähköpostiohjelmasi valmiiksi täytetyllä viestillä. Tämä on tiedustelu, ei vielä varaus.",
     f_note_direct: "Tämä on tiedustelu, ei vielä varaus. Tarkistamme vapaat ajat ja vahvistamme varauksen sähköpostitse. * = pakollinen",
     f_email: "Sähköposti", f_phone: "Puhelin (valinnainen)", f_sending: "Lähetetään…",
@@ -51,9 +51,13 @@ const T = {
     photo_soon: "Kuva tulossa", full: "Näytä koko näytöllä", close: "Sulje", prev: "Edellinen kuva", next: "Seuraava kuva", smoke: "Savuton huoneisto", book_lead: "Kerro toivomasi päivät, niin tarkistamme vapaat ajat ja hinnan. Voit valita varalle myös toisen mökin.",
     rights: "Kaikki oikeudet pidätetään.", privacy: "Tietosuojaseloste", f_privacy: "Lomakkeella lähetettyjä tietoja käsitellään {link} mukaisesti.", f_privacy_link: "tietosuojaselosteen",
     trail: "Latu ja ulkoilureitit", restaurant: "Ravintola", shop: "Kauppa", spa: "Kylpylä", bus: "Bussipysäkki", ski: "Laskettelukeskus", airport: "Ivalon lentoasema", snowmobile: "Moottorikelkkareitit",
-    a_sauna: "Oma sauna", a_fireplace: "Takka ja polttopuut", a_heatpump: "Ilmalämpöpumppu", a_dishwasher: "Astianpesukone", a_washer: "Pyykinpesukone", a_dryingcab: "Kuivauskaappi",
+    a_sauna: "Oma sauna", a_pets: "Koira saa tulla mukaan", a_fireplace: "Takka ja polttopuut", a_heatpump: "Ilmalämpöpumppu", a_dishwasher: "Astianpesukone", a_washer: "Pyykinpesukone", a_dryingcab: "Kuivauskaappi",
     a_wifi: "Ilmainen wifi", a_smarttv: "Älytelevisio", a_console: "PlayStation", a_games: "Lautapelejä", a_skiwax: "Suksien voitelupaikka", a_sleds: "Pulkat",
-    a_gate: "Porrasportti", a_parking: "Autopaikka ja lämmitystolppa", a_twowc: "Kaksi WC:tä", a_induction: "Induktioliesi"
+    a_gate: "Porrasportti", a_parking: "Autopaikka ja lämmitystolppa", a_twowc: "Kaksi WC:tä", a_induction: "Induktioliesi",
+    av_choose: "Valitse ensin mökki, niin näet sen vapaat ajat kalenterissa.", av_showing: "Kalenterissa: {c}", av_prev: "Edellinen kuukausi", av_next: "Seuraava kuukausi",
+    av_free: "Vapaa", av_busy: "Varattu", av_sel: "Valittu", av_upd: "Kalenteri päivitetty {d}", av_stale: "Kalenteria ei ole päivitetty hetkeen, joten tiedot voivat olla vanhoja.",
+    av_more: "Näytä lisää kuukausia", av_pick: "Valittu: {a} – {b} ({n} yötä)", av_go: "Siirry lomakkeelle", av_clear: "Tyhjennä", av_note: "Tiedot ovat suuntaa-antavia. Vapaana olo vahvistetaan aina tiedustelun yhteydessä.", av_pick_from: "Valitse ensin tulopäivä", av_pick_to: "Valitse nyt lähtöpäivä",
+    av_taiga: "Taiga on esillä myös muissa varauskanavissa, joten sen kalenteri ei välttämättä näytä kaikkia varauksia."
   },
   en: {
     nav_cabins: "Cabins", nav_location: "Saariselkä", nav_todo: "Things to do", nav_contact: "Contact", nav_book: "Check availability", call: "Call", menu: "Menu",
@@ -90,7 +94,7 @@ const T = {
     contact_label: "Contact", contact_title: "Enquiries",
     contact_lead: "Ask us directly about availability and prices. Tell us your dates and preferred cabins, and we'll check and usually reply within a day. A booking is only valid once we have confirmed it.",
     email: "Email", phone: "Phone", host: "Your host", host_d: "{name} answers bookings and questions personally – call or send a message.",
-    form_title: "Check availability", f_cabin: "Cabin", f_cabins_hint: "Choose your preferred cabin. You can add others as backups in case your first choice is booked. Need several cabins at the same time? Tell us in the message.", m_first: "Preferred", m_alt: "Backup", f_any: "Any available", f_from: "Arrival", f_to: "Departure", f_guests: "Guests", f_name: "Name", f_msg: "Message (optional)",
+    form_title: "Check availability", f_pet: "Pet", f_pet_none: "No pet", f_pet_dog: "Dog", f_pet_hint: "With a dog you can only choose cabins where pets are allowed.", f_nopet: "no pets", f_cabin: "Cabin", f_cabins_hint: "Choose your preferred cabin. You can add others as backups in case your first choice is booked. Need several cabins at the same time? Tell us in the message.", m_first: "Preferred", m_alt: "Backup", f_any: "Any available", f_from: "Arrival", f_to: "Departure", f_guests: "Guests", f_name: "Name", f_msg: "Message (optional)",
     f_send: "Send enquiry", f_note: "The form opens your email app with a ready-made message. This is an enquiry, not yet a booking.",
     f_note_direct: "This is an enquiry, not yet a booking. We'll check availability and confirm any booking by email. * = required",
     f_email: "Email", f_phone: "Phone (optional)", f_sending: "Sending…",
@@ -103,9 +107,13 @@ const T = {
     photo_soon: "Photo coming soon", full: "View fullscreen", close: "Close", prev: "Previous photo", next: "Next photo", smoke: "Non-smoking apartment", book_lead: "Tell us your dates and we'll check availability and price. You can also pick a second cabin as a backup.",
     rights: "All rights reserved.", privacy: "Privacy policy", f_privacy: "Information sent with this form is handled in accordance with our {link}.", f_privacy_link: "privacy policy",
     trail: "Ski tracks & trails", restaurant: "Restaurant", shop: "Grocery shop", spa: "Spa", bus: "Bus stop", ski: "Ski resort", airport: "Ivalo Airport", snowmobile: "Snowmobile routes",
-    a_sauna: "Private sauna", a_fireplace: "Fireplace & firewood", a_heatpump: "Air-source heat pump", a_dishwasher: "Dishwasher", a_washer: "Washing machine", a_dryingcab: "Drying cabinet",
+    a_sauna: "Private sauna", a_pets: "Dogs welcome", a_fireplace: "Fireplace & firewood", a_heatpump: "Air-source heat pump", a_dishwasher: "Dishwasher", a_washer: "Washing machine", a_dryingcab: "Drying cabinet",
     a_wifi: "Free Wi-Fi", a_smarttv: "Smart TV", a_console: "PlayStation", a_games: "Board games", a_skiwax: "Ski waxing station", a_sleds: "Sleds",
-    a_gate: "Stair gate", a_parking: "Parking & car heater post", a_twowc: "Two toilets", a_induction: "Induction hob"
+    a_gate: "Stair gate", a_parking: "Parking & car heater post", a_twowc: "Two toilets", a_induction: "Induction hob",
+    av_choose: "Choose a cabin first to see its available dates.", av_showing: "Showing: {c}", av_prev: "Previous month", av_next: "Next month",
+    av_free: "Available", av_busy: "Booked", av_sel: "Selected", av_upd: "Calendar updated {d}", av_stale: "The calendar has not been updated recently, so the information may be out of date.",
+    av_more: "Show more months", av_pick: "Selected: {a} – {b} ({n} nights)", av_go: "Go to the form", av_clear: "Clear", av_note: "Information is indicative. Availability is always confirmed when you send an enquiry.", av_pick_from: "Pick an arrival date first", av_pick_to: "Now pick a departure date",
+    av_taiga: "Taiga is also listed on other booking channels, so its calendar may not show every booking."
   }
 };
 const TRIPS = [["trip_ivl", "28 km", "~25 min"], ["trip_ivalo", "~30 km", "~25 min"], ["trip_inari", "~70 km", "~1 h"], ["trip_rvn", "~260 km", "~3 h"]];
@@ -126,6 +134,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Ikonit ---------- */
 const I = {
+  pets: '<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14.5" cy="6" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12.3 11c-3 0-5.5 3.2-5.5 5.6 0 1.6 1.2 2.4 2.6 2.4 1 0 1.8-.5 2.9-.5s1.9.5 2.9.5c1.4 0 2.6-.8 2.6-2.4 0-2.4-2.5-5.6-5.5-5.6z"/>',
   sauna: '<path d="M8 3.5c-1 1.5 1 2.5 0 4M12 3.5c-1 1.5 1 2.5 0 4M16 3.5c-1 1.5 1 2.5 0 4"/><path d="M3 12h18v3H3zM5 15v5M19 15v5"/>',
   fireplace: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 1.5 2 1.5 3C12 8 12 5 12 3z"/>',
   wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/>',
@@ -213,11 +222,14 @@ const mailFor = id => { const c = C.find(x => x.id === id); return (c && c.email
 const direct = () => !!(S.web3formsKey || C.some(c => c.web3formsKey));
 function form(sel) {
   return `<form class="bform" novalidate data-sel="${esc(sel || "")}">
+    <label class="petsel">${t("f_pet")}<select name="pet"><option value="">${t("f_pet_none")}</option><option value="dog">${t("f_pet_dog")}</option></select></label>
     <fieldset class="chips-f"><legend>${t("f_cabin")}</legend>
-      <div class="chips">${C.map(c => `<label class="chip"><input type="checkbox" name="cabins" value="${esc(c.id)}"><span class="no"></span>${esc(c.name)} <small>${esc(c.guests)} ${t("guests")}</small></label>`).join("")}</div>
+      <div class="chips">${C.map(c => `<label class="chip" data-pets="${c.pets ? 1 : 0}"><input type="checkbox" name="cabins" value="${esc(c.id)}"><span class="no"></span>${esc(c.name)} <small>${esc(c.guests)} ${t("guests")}</small><em class="nopet">${t("f_nopet")}</em></label>`).join("")}</div>
+      <p class="small pet-note" hidden>${t("f_pet_hint")}</p>
       <p class="pick-sum" aria-live="polite"></p>
       <p class="small">${t("f_cabins_hint")}</p>
     </fieldset>
+    <div class="avcal" hidden></div>
     <div class="row2"><label>${t("f_from")}<input type="date" name="from"></label><label>${t("f_to")}<input type="date" name="to"></label></div>
     <div class="row2"><label>${t("f_guests")}<select name="guests">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18].map(n => `<option${n === 2 ? " selected" : ""}>${n}</option>`).join("")}</select></label><label>${t("f_name")} *<input name="name" autocomplete="name" required></label></div>
     <div class="row2"><label>${t("f_email")} *<input type="email" name="email" autocomplete="email" required></label><label>${t("f_phone")}<input type="tel" name="phone" autocomplete="tel"></label></div>
@@ -235,14 +247,22 @@ function bindForms() {
   document.querySelectorAll(".bform").forEach(f => {
     const err = f.querySelector(".ferr"), btn = f.querySelector("button[type=submit]");
     f._order = [];
-    const paint = () => { f.querySelectorAll(".chip").forEach(ch => { const inp = ch.querySelector("input"), i = f._order.indexOf(inp.value); ch.classList.toggle("on", i > -1); ch.querySelector(".no").textContent = i > -1 ? i + 1 : ""; inp.checked = i > -1; });
+    const dog = () => f.elements.pet && f.elements.pet.value === "dog";
+    const allowed = id => !dog() || !!(C.find(c => c.id === id) || {}).pets;
+    const paint = () => { f._order = f._order.filter(allowed);
+      f.querySelectorAll(".chip").forEach(ch => { const off = dog() && ch.dataset.pets !== "1"; ch.classList.toggle("nopets", off); ch.querySelector("input").disabled = off; });
+      const pn = f.querySelector(".pet-note"); if (pn) pn.hidden = !dog();
+      f.querySelectorAll(".chip").forEach(ch => { const inp = ch.querySelector("input"), i = f._order.indexOf(inp.value); ch.classList.toggle("on", i > -1); ch.querySelector(".no").textContent = i > -1 ? i + 1 : ""; inp.checked = i > -1; });
       const names = f._order.map(id => (C.find(c => c.id === id) || {}).name).filter(Boolean), sum = f.querySelector(".pick-sum");
       sum.innerHTML = names.length ? `<b>${t("m_first")}:</b> ${esc(names[0])}${names.length > 1 ? ` <span>·</span> <b>${t("m_alt")}:</b> ${esc(names.slice(1).join(", "))}` : ""}` : "";
       sum.hidden = !names.length;
+      if (f._cal) f._cal();
     };
-    f._pick = id => { if (!f._order.includes(id)) f._order.push(id); paint(); };
+    f._pick = id => { if (!allowed(id)) f.elements.pet.value = ""; if (!f._order.includes(id)) f._order.push(id); paint(); };
+    f.elements.pet.addEventListener("change", paint);
     f.querySelectorAll(".chip input").forEach(inp => inp.addEventListener("change", () => { const v = inp.value; f._order = inp.checked ? [...f._order.filter(x => x !== v), v] : f._order.filter(x => x !== v); paint(); }));
     if (f.dataset.sel) f._pick(f.dataset.sel);
+    formCal(f);
     const showErr = (msg, field) => { err.textContent = msg; err.hidden = false; if (field) f.elements[field].focus(); };
     f.addEventListener("input", () => { err.hidden = true; });
     const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = iso(new Date());
@@ -261,7 +281,7 @@ function bindForms() {
       const cabName = picked.length ? picked.map(c => c.name).join(", ") : t("f_any");
       const cabList = picked.length > 1 ? `${t("m_first")}: ${picked[0].name} | ${t("m_alt")}: ${picked.slice(1).map(c => c.name).join(", ")}` : cabName;
       const subject = `${t("m_subject")}: ${picked.length ? picked[0].name + (picked.length > 1 ? ` (${t("m_alt").toLowerCase()} ${picked.slice(1).map(c => c.name).join(", ")})` : "") : t("f_any")} ${fmtDate(d.from)} – ${fmtDate(d.to)}`;
-      const body = `${t("m_hello")}\n\n${t("f_cabin")}: ${cabList}\n${t("f_from")}: ${fmtDate(d.from)}\n${t("f_to")}: ${fmtDate(d.to)}\n${t("f_guests")}: ${d.guests}\n${t("f_email")}: ${d.email}\n${d.phone ? (lang === "fi" ? "Puhelin" : "Phone") + ": " + d.phone + "\n" : ""}${d.msg ? "\n" + d.msg + "\n" : ""}\n${t("m_bye")},\n${d.name}`;
+      const body = `${t("m_hello")}\n\n${t("f_cabin")}: ${cabList}\n${t("f_from")}: ${fmtDate(d.from)}\n${t("f_to")}: ${fmtDate(d.to)}\n${t("f_guests")}: ${d.guests}\n${t("f_pet")}: ${d.pet ? t("f_pet_dog") : t("f_pet_none")}\n${t("f_email")}: ${d.email}\n${d.phone ? (lang === "fi" ? "Puhelin" : "Phone") + ": " + d.phone + "\n" : ""}${d.msg ? "\n" + d.msg + "\n" : ""}\n${t("m_bye")},\n${d.name}`;
       const fallback = () => {
         const fb = f.querySelector(".fallback");
         fb.querySelector(".fbmail").textContent = mailFor(d.cabin);
@@ -282,7 +302,7 @@ function bindForms() {
           access_key: key, subject, from_name: brand(),
           name: d.name, email: d.email, [lang === "fi" ? "Puhelin" : "Phone"]: d.phone || "–",
           [t("f_cabin")]: cabList, [t("f_from")]: fmtDate(d.from), [t("f_to")]: fmtDate(d.to),
-          [t("f_guests")]: d.guests, [lang === "fi" ? "Viesti" : "Message"]: d.msg || "–", [lang === "fi" ? "Kieli" : "Language"]: lang.toUpperCase()
+          [t("f_guests")]: d.guests, [t("f_pet")]: d.pet ? t("f_pet_dog") : t("f_pet_none"), [lang === "fi" ? "Viesti" : "Message"]: d.msg || "–", [lang === "fi" ? "Kieli" : "Language"]: lang.toUpperCase()
         })
       }).then(r => r.json()).then(j => {
         if (!j.success) throw new Error(j.message || "error");
@@ -590,6 +610,72 @@ function quotes() {
     bs.forEach(b => b.onclick = () => { const q = s.querySelector(".quote"); s.scrollBy({ left: +b.dataset.d * (q.offsetWidth + 20), behavior: "smooth" }); });
     s.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
   });
+}
+
+/* ---------- Vapaat ajat lomakkeessa (availability.json, päivittyy GitHub Actionilla) ---------- */
+let AV = null;
+const avLoad = () => AV || (AV = fetch("availability.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null));
+async function formCal(f) {
+  const host = f.querySelector(".avcal"); if (!host) return;
+  const d = await avLoad();
+  if (!d || !d.cabins) return;
+  const DAY = 864e5, ymd = x => x.toISOString().slice(0, 10), utc = s => new Date(s + "T00:00:00Z");
+  const now = new Date(), today = ymd(new Date(now.getTime() - now.getTimezoneOffset() * 6e4));
+  const loc = lang === "fi" ? "fi-FI" : "en-GB";
+  const mf = new Intl.DateTimeFormat(loc, { month: "long", year: "numeric", timeZone: "UTC" });
+  const wf = new Intl.DateTimeFormat(loc, { weekday: "short", timeZone: "UTC" });
+  const wd = Array.from({ length: 7 }, (_, i) => wf.format(new Date(Date.UTC(2024, 0, 1 + i))));
+  const upd = d.updated ? new Date(d.updated) : null;
+  const stale = !upd || (now - upd) > 3 * DAY;
+  let off = 0, busy = new Set(), curId = "";
+  const mkBusy = id => { const s = new Set(); d.cabins[id].forEach(([a, b]) => { for (let x = utc(a); x < utc(b); x = new Date(x.getTime() + DAY)) s.add(ymd(x)); }); return s; };
+  const freeRange = (a, b) => { for (let x = utc(a); x < utc(b); x = new Date(x.getTime() + DAY)) if (busy.has(ymd(x))) return false; return true; };
+  const nights = (a, b) => Math.round((utc(b) - utc(a)) / DAY);
+  const val = () => [f.elements.from.value, f.elements.to.value];
+  const render = () => {
+    const id = f._order[0];
+    if (!id) { host.hidden = false; curId = ""; host.innerHTML = `<p class="av-hint">${t("av_choose")}</p>`; return; }
+    if (!Array.isArray(d.cabins[id])) { host.hidden = true; return; }
+    if (id !== curId) { curId = id; busy = mkBusy(id); off = 0; }
+    host.hidden = false;
+    const [from, to] = val();
+    const canTo = day => from && !to && day > from && freeRange(from, day);
+    const first = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1 + off, 1));
+    const lead = (first.getUTCDay() + 6) % 7, dim = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    let cells = "<span></span>".repeat(lead);
+    for (let k = 1; k <= dim; k++) {
+      const day = ymd(new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), k)));
+      const past = day < today, b = busy.has(day), isEnd = day === from || day === to, mid = from && to && day > from && day < to;
+      const ok = !past && (!b || canTo(day));
+      const cls = ["day", past ? "past" : b ? "busy" : "free", isEnd ? "sel" : "", mid ? "mid" : "", ok ? "" : "off"].join(" ");
+      cells += `<button type="button" class="${cls}" data-d="${day}"${ok ? "" : " disabled"} aria-label="${fmtDate(day)}${b ? ", " + t("av_busy") : ""}">${k}</button>`;
+    }
+    const name = (C.find(c => c.id === id) || {}).name;
+    const status = to ? `<b>${esc(t("av_pick").replace("{a}", fmtDate(from)).replace("{b}", fmtDate(to)).replace("{n}", nights(from, to)))}</b> <button type="button" class="av-clear">${t("av_clear")}</button>`
+      : `<span>${esc(from ? t("av_pick_to") : t("av_pick_from"))}</span>${from ? ` <button type="button" class="av-clear">${t("av_clear")}</button>` : ""}`;
+    host.innerHTML = `<div class="av-head"><button type="button" class="av-nav" data-n="-1" aria-label="${t("av_prev")}"${off <= 0 ? " disabled" : ""}>‹</button><div><b>${esc(mf.format(first))}</b><small>${esc(t("av_showing").replace("{c}", name))}</small></div><button type="button" class="av-nav" data-n="1" aria-label="${t("av_next")}"${off >= 11 ? " disabled" : ""}>›</button></div>
+      <div class="wds">${wd.map(w => `<i>${esc(w)}</i>`).join("")}</div><div class="days">${cells}</div>
+      <div class="av-legend"><span><i class="lg free"></i>${t("av_free")}</span><span><i class="lg busy"></i>${t("av_busy")}</span><span><i class="lg sel"></i>${t("av_sel")}</span></div>
+      <p class="av-pick" aria-live="polite">${status}</p>
+      <p class="small">${t("av_note")}${upd ? " " + t("av_upd").replace("{d}", upd.toLocaleDateString(loc)) + "." : ""}${stale ? ` <b>${t("av_stale")}</b>` : ""}${id === "taiga" ? " " + t("av_taiga") : ""}</p>`;
+  };
+  const setDates = (a, b) => {
+    f.elements.from.value = a; f.elements.from.dispatchEvent(new Event("change", { bubbles: true }));
+    f.elements.to.value = b; f.elements.to.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  host.onclick = e => {
+    const nav = e.target.closest(".av-nav");
+    if (nav) { off = Math.min(11, Math.max(0, off + +nav.dataset.n)); render(); return; }
+    if (e.target.closest(".av-clear")) { setDates("", ""); render(); return; }
+    const b = e.target.closest(".day"); if (!b || b.disabled) return;
+    const day = b.dataset.d, [from, to] = val();
+    if (from && !to && day > from && freeRange(from, day)) setDates(from, day);
+    else setDates(day, "");
+    render();
+  };
+  f._cal = render;
+  ["from", "to"].forEach(n => f.elements[n].addEventListener("change", render));
+  render();
 }
 
 function render() {
